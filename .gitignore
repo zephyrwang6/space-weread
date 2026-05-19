@@ -1,0 +1,27 @@
+# Local state and cache
+**/state/*.jsonl
+**/state/*.bak.jsonl
+**/cache/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Outputs (in case user runs scripts from here)
+*.pdf
+*.html
+output/
+tmp/
