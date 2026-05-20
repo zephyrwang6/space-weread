@@ -154,7 +154,7 @@ python3 ~/.claude/skills/space-weread-coach/scripts/pick_review.py
 #### 选项 B：OpenClaw / cron
 crontab 加一行（每天早 8 点）：
 ```
-0 8 * * * cd /Users/ugreen && /usr/bin/python3 ~/.claude/skills/space-weread-coach/scripts/pick_review.py --notify
+0 8 * * * /usr/bin/python3 ~/.claude/skills/space-weread-coach/scripts/pick_review.py --notify
 ```
 脚本带 `--notify` 时会调用 macOS `osascript -e 'display notification'` 发送系统通知。
 

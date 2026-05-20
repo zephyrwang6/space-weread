@@ -98,21 +98,25 @@ python3 ~/.claude/skills/space-weread-analyzer/scripts/fetch.py /tmp/space-werea
 - 数据来源或资料库（2-3 个）
 - 适合长期关注的作者 / 机构 / 栏目（5-8 个）
 
-### 步骤 3：生成 HTML 可视化报告
+### 步骤 3：询问保存位置（必问）
 
-调用模板 `templates/report.html` 复制成新文件，然后**逐个替换 10 个 `<!-- PAGE_N_CONTENT -->` 标记块**为你的分析内容。
+在生成 HTML 前先问用户：
 
-输出路径：
 ```
-/Users/ugreen/Documents/GitHub/obsidian/10 mirror/阅读分析-YYYY-MM-DD.html
-```
-
-打开方式：
-```bash
-open "/Users/ugreen/Documents/GitHub/obsidian/10 mirror/阅读分析-YYYY-MM-DD.html"
+报告要保存到哪个目录？
+  - 直接回车 = 当前工作目录
+  - 或者输入一个绝对路径 / 相对路径（如 ~/Documents/阅读分析）
 ```
 
-### 步骤 4：报告结果
+路径不存在则自动 `mkdir -p` 创建。文件名固定为 `阅读分析-YYYY-MM-DD.html`。
+
+### 步骤 4：生成 HTML 可视化报告
+
+调用模板 `templates/report.html` 复制成新文件，然后**逐个替换 10 个 `<!-- PAGE_N_CONTENT -->` 标记块**为你的分析内容，保存到步骤 3 指定的目录。
+
+生成完毕用系统默认浏览器打开（macOS：`open <path>`；Linux：`xdg-open <path>`；Windows：`start <path>`）。
+
+### 步骤 5：报告结果
 
 输出：
 - HTML 文件路径
